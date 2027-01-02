@@ -22,4 +22,8 @@ public class EmployeeController {
     public Employee add(@RequestBody Employee employee) {
         return repository.save(employee);
     }
+    @GetMapping("/{id}")
+    public Employee getOne(@PathVariable Long id) {
+        return repository.findById(id).orElseThrow();
+    }
 }
